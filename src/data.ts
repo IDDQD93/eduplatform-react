@@ -1,11 +1,37 @@
-import type { Assignment, Question, ReviewWork } from './types';
+import type { Assignment, ReviewWork } from './types';
+
+import type { Question } from './types';
 
 export const initialQuestions: Question[] = [
-  { id: 1, title: 'Вопрос первый', type: 'Тестовый ответ' },
-  { id: 2, title: 'Вопрос второй', type: 'Выбор вариантов' },
-  { id: 3, title: 'Вопрос третий', type: 'Тестовый ответ' },
-  { id: 4, title: 'Вопрос четвёртый', type: 'Выбор вариантов' },
-  { id: 5, title: 'Вопрос пятый', type: 'Тестовый ответ' },
+  {
+    id: 1,
+    title: '',
+    type: 'single',
+    answer: '',
+    options: [
+      { id: 1, text: 'Вариант 1', isCorrect: false },
+      { id: 2, text: 'Вариант 2', isCorrect: true },
+      { id: 3, text: 'Вариант 3', isCorrect: false },
+    ],
+  },
+  {
+    id: 2,
+    title: '',
+    type: 'multiple',
+    answer: '',
+    options: [
+      { id: 1, text: 'Вариант 1', isCorrect: true },
+      { id: 2, text: 'Вариант 2', isCorrect: true },
+      { id: 3, text: 'Вариант 3', isCorrect: false },
+    ],
+  },
+  {
+    id: 3,
+    title: '',
+    type: 'short',
+    answer: '',
+    options: [],
+  },
 ];
 
 export const assignments: Assignment[] = [
