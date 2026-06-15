@@ -9,11 +9,21 @@ export type PageKey =
 
 export type TaskType = 'file' | 'test';
 
-export interface Question {
+export type QuestionType = 'single' | 'multiple' | 'short';
+
+export type QuestionOption = {
+  id: number;
+  text: string;
+  isCorrect: boolean;
+};
+
+export type Question = {
   id: number;
   title: string;
-  type: string;
-}
+  type: QuestionType;
+  options: QuestionOption[];
+  answer: string;
+};
 
 export interface Criteria {
   id: number;
