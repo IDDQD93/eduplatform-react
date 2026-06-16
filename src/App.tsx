@@ -14,6 +14,7 @@ import { StudentsIcon } from "./components/icons/StudentsIcon";
 import { SettingsIcon } from "./components/icons/SettingsIcon";
 import { UserAvatarIcon } from "./components/icons/UserAvatarIcon";
 import { createWidget } from "./api/widgets";
+import { dispatchWidgetUpdated } from './widget/dispatchWidgetUpdated';
 import {
   createAssignment,
   deleteAssignment,
@@ -1430,6 +1431,7 @@ function ReviewSubmissionPage({
       });
 
       setSubmission(updated);
+      dispatchWidgetUpdated({ event: 'submission_graded', submissionId });
       setSuccessMessage('Оценка успешно отправлена!');
       showToast('Оценка успешно отправлена!');
     } catch (error) {
@@ -1452,6 +1454,7 @@ function ReviewSubmissionPage({
       });
 
       setSubmission(updated);
+      dispatchWidgetUpdated({ event: 'ai_grade_accepted', submissionId });
       setScore(String(updated.grading.final?.score ?? ''));
       setFeedback(updated.grading.final?.feedback ?? '');
       setSuccessMessage('Оценка ИИ подтверждена!');
@@ -2013,6 +2016,7 @@ export default function App() {
       const freshAssignments = await getAssignments(defaultApiContext.widgetId);
       setApiAssignments(freshAssignments);
 
+      dispatchWidgetUpdated({ event: 'assignment_deleted', assignmentId });
       showToast('Задание удалено');
     } catch (error) {
       console.error(error);
@@ -2041,6 +2045,7 @@ export default function App() {
     const freshAssignments = await getAssignments(defaultApiContext.widgetId);
     setApiAssignments(freshAssignments);
 
+    dispatchWidgetUpdated({ event: 'assignment_created', assignmentId: created.assignment.id });
     return created.assignment;
   }
 

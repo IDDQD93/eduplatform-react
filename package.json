@@ -1,23 +1,54 @@
 {
-  "name": "eduplatform-react",
+  "name": "eduplatform-widget",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "type": "module",
+  "description": "EduPlatform widget for @xyflow/react boards",
+  "keywords": [
+    "eduplatform",
+    "widget",
+    "xyflow",
+    "react",
+    "lms"
+  ],
+  "main": "./dist/eduplatform-widget.umd.cjs",
+  "module": "./dist/eduplatform-widget.js",
+  "types": "./dist/types/src/widget/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/eduplatform-widget.js",
+      "require": "./dist/eduplatform-widget.umd.cjs",
+      "types": "./dist/types/src/widget/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:lib": "tsc -b && vite build --config vite.lib.config.ts",
     "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "@xyflow/react": ">=12.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-router-dom": ">=6.0.0"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "react-router-dom": "latest",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-router-dom": ">=6.0.0",
     "typescript": "latest",
     "vite": "latest"
   },
   "devDependencies": {
+    "@types/node": "^25.9.3",
     "@types/react": "^19.2.15",
-    "@types/react-dom": "^19.2.3"
+    "@types/react-dom": "^19.2.3",
+    "@xyflow/react": "^12.6.0",
+    "vite-plugin-dts": "^4.5.4"
   }
 }
